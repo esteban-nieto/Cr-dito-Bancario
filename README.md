@@ -1,4 +1,13 @@
-# Proyecto de Morosidad Bancaria — Ciencia de Datos
+<h1 align="center">Morosidad Bancaria</h1>
+<p align="center"><strong>Modelo de riesgo de crédito en Python con tablero en Power BI</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI">
+</p>
 
 Este repositorio contiene el **proyecto completo de análisis de morosidad crediticia**, desarrollado en Python, Power BI y herramientas de IA.  
 Su objetivo es **predecir la probabilidad de que un cliente incurra en mora** mediante el uso de modelos supervisados, y generar automáticamente reportes visuales e informes ejecutivos.
@@ -16,7 +25,6 @@ Su objetivo es **predecir la probabilidad de que un cliente incurra en mora** me
 | **Powerpoint.py** | Script que genera automáticamente un **PowerPoint con los resultados y gráficos de Power BI**, mediante integración con la API del asistente de IA. |
 | **Carpeta PowerBI_image/** | Contiene las imágenes exportadas automáticamente desde Power BI que son utilizadas en la generación del informe PowerPoint. |
 | **Comentarios.txt** | Archivo que documenta brevemente las secciones del cuadernillo, indicando en qué líneas de código se encuentra cada función o análisis. |
-| **PushBot / push.bat** | Script estándar para automatizar la subida del repositorio a GitHub. Permite hacer un `git add`, `commit` y `push` automáticamente con un solo clic. |
 
 ---
 
@@ -44,8 +52,7 @@ Se realiza mediante las siguientes etapas:
     input="Analiza la base de datos de morosidad y sugiere visualizaciones...")
     El resultado del analisis automatico se guarda 
     PowerBI/insight_openai.txt
-3. Automatizacion con push.bat
-    En el archivo ya estan los comandos ya establecidos para que se guarde los cambios del proyecto a github
-    solo al llamar .\push.bat en el bash
 
+## Contacto
 
+**Esteban Nieto** · [GitHub](https://github.com/esteban-nieto) · [LinkedIn](https://www.linkedin.com/in/esteban-nieto-84853234a)
