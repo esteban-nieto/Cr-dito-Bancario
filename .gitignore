@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 PowerBI/*
 models/*
+
+# Editor y scripts locales
+.vscode/
+push.bat
