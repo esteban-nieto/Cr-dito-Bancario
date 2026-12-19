@@ -2,12 +2,15 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 import os
 
+IMAGE_DIR = "PowerBIimage"
+OUTPUT_DIR = "PowerBI"
+
 IMAGES = {
-    "Distribución morosidad": "PowerBI/plot_morosidad.png",
-    "AUC comparativo": "PowerBI/plot_auc_comparativa.png",
-    "Curva ROC comparativa": "PowerBI/roc_comparativa.png",
-    "Matriz confusión mejor modelo": "PowerBI/matriz_confusion_mejor_modelo.png",
-    "Importancia de variables": "PowerBI/importancia_variables.xlsx"
+    "Distribución de Morosidad": "distribucion_objetivo.png",
+    "Comparación AUC de Modelos": "plot_auc_comparativa.png",
+    "Curvas ROC Comparativas": "roc_comparativa.png",
+    "Matriz de Confusión del Mejor Modelo": "matriz_confusion_mejor_modelo.png",
+    "Importancia de Variables": "importancia_variables_top10.png",
 }
 
 prs = Presentation()
@@ -26,6 +29,7 @@ def add_text_slide(title, content):
 
 def add_image_slide(title, image_path):
     if not os.path.exists(image_path):
+        print(f"Aviso: no se encontró {image_path}, se omite la diapositiva")
         return
     slide_layout = prs.slide_layouts[5]
     slide = prs.slides.add_slide(slide_layout)
@@ -41,10 +45,8 @@ Analizar factores socioeconómicos que explican la morosidad y construir modelos
 para estimar el riesgo de incumplimiento de pago.
 """)
 
-add_image_slide("Distribución de Morosidad", "PowerBI/plot_morosidad.png")
-add_image_slide("Comparación AUC de Modelos", "PowerBI/plot_auc_comparativa.png")
-add_image_slide("Curvas ROC Comparativas", "PowerBI/roc_comparativa.png")
-add_image_slide("Matriz de Confusión del Mejor Modelo", "PowerBI/matriz_confusion_mejor_modelo.png")
+for titulo, archivo in IMAGES.items():
+    add_image_slide(titulo, os.path.join(IMAGE_DIR, archivo))
 
 add_text_slide("Conclusiones",
 """
@@ -62,5 +64,7 @@ add_text_slide("Recomendaciones",
 • Desarrollar alertas preventivas basadas en el score de riesgo.
 """)
 
-prs.save("PowerBI/Informe_Morosidad.pptx")
-print("PowerPoint generado exitosamente en PowerBI/Informe_Morosidad.pptx")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+salida = os.path.join(OUTPUT_DIR, "Informe_Morosidad.pptx")
+prs.save(salida)
+print(f"PowerPoint generado exitosamente en {salida}")
