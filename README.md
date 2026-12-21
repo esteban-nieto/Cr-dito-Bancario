@@ -24,6 +24,8 @@ Su objetivo es **predecir la probabilidad de que un cliente incurra en mora** me
 | **morosidad.pbix** | Archivo de **Power BI** con las visualizaciones del proyecto: distribución de morosos, ingresos promedio, dispersión edad-ingreso y ranking de variables más influyentes. |
 | **Powerpoint.py** | Script que genera automáticamente un **PowerPoint con los resultados y gráficos de Power BI**, mediante integración con la API del asistente de IA. |
 | **Carpeta PowerBI_image/** | Contiene las imágenes exportadas automáticamente desde Power BI que son utilizadas en la generación del informe PowerPoint. |
+| **estilo_marca.py** | Paleta, tipografía (IBM Plex Serif e IBM Plex Sans) y estilo de matplotlib de la marca. Lo usan el cuaderno y `powerpoint.py`. |
+| **assets/** | Símbolo de la marca y fuentes IBM Plex en TTF (licencia OFL). Para que el PowerPoint se vea con la tipografía correcta, instala las fuentes de `assets/fuentes/`. |
 | **Comentarios.txt** | Archivo que documenta brevemente las secciones del cuadernillo, indicando en qué líneas de código se encuentra cada función o análisis. |
 
 ---
