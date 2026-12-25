@@ -4,14 +4,14 @@
 # ---------------------------------------------------------
 
 # Explicación:
-# Aquí se importan los archivos originales y se limpian las 
-# variables, corrigiendo tipos, eliminando nulos y creando 
-# columnas formateadas.
+# Aquí se importan los archivos originales y se normalizan
+# nombres y tipos de las variables. Los nulos no se imputan aquí:
+# se imputan en el cuaderno después de separar entrenamiento y prueba.
 
 # Ir al código:
 # data loading → funciones de limpieza
-# archivo: Funciones.py línea 1
-# ruta: ./Funciones.py:1
+# archivo: Funciones.py, función _clean_table
+# ruta: ./Funciones.py:37
 
 
 # ---------------------------------------------------------
@@ -27,8 +27,8 @@
 # - all_data
 
 # Ir al código:
-# archivo: Funciones.py línea 45
-# ruta: ./Funciones.py:45
+# archivo: Funciones.py, función build_sqlite_from_excels
+# ruta: ./Funciones.py:60
 
 
 # ---------------------------------------------------------
@@ -42,7 +42,7 @@
 # ./proyecto_morosidad.ipynb (buscar “Distribución”)
 
 # Gráfico 1: Distribución de morosidad
-# proyecto_morosidad.ipynb → línea 80
+# proyecto_morosidad.ipynb → celda 4
 
 
 # ---------------------------------------------------------
@@ -50,11 +50,11 @@
 # ---------------------------------------------------------
 
 # Contiene:
+# - Separación entrenamiento/prueba
 # - Imputación
-# - SMOTE (balanceo)
 # - Estandarización
-# archivo: proyecto_morosidad.ipynb línea 140
-# ruta: ./proyecto_morosidad.ipynb:140
+# - SMOTE (balanceo, solo sobre entrenamiento)
+# archivo: proyecto_morosidad.ipynb, celda 8
 
 
 # ---------------------------------------------------------
@@ -67,8 +67,7 @@
 # - Bosque Aleatorio
 
 # Entrenamiento de todos los modelos:
-# archivo: proyecto_morosidad.ipynb línea 200
-# ruta: ./proyecto_morosidad.ipynb:200
+# archivo: proyecto_morosidad.ipynb, celdas 10 y 11
 
 
 # ---------------------------------------------------------
@@ -76,17 +75,16 @@
 # ---------------------------------------------------------
 
 # Aquí se generan las curvas ROC y se calculan los AUC.
-# archivo: proyecto_morosidad.ipynb línea 240
-# ruta: ./proyecto_morosidad.ipynb:240
+# archivo: proyecto_morosidad.ipynb, celdas 14 y 16
 
 
 # ---------------------------------------------------------
 # 7. Selección del mejor modelo
 # ---------------------------------------------------------
 
-# Se escoge el modelo con mayor AUC (generalmente Random Forest)
-# archivo: proyecto_morosidad.ipynb línea 290
-# ruta: ./proyecto_morosidad.ipynb:290
+# Se escoge el modelo con mayor AUC. En la última corrida el árbol
+# de decisión (0,838) y el bosque aleatorio (0,836) quedaron casi empatados.
+# archivo: proyecto_morosidad.ipynb, celda 16
 
 
 # ---------------------------------------------------------
@@ -97,9 +95,9 @@
 # - Probabilidades del modelo
 # - Predicciones
 # - Score de riesgo
-# - Clasificación por riesgo
-# archivo: test_modelado (sección PowerBI)
-# ruta: ./proyecto_morosidad.ipynb:330
+# - Clasificación por riesgo, edad e ingreso (Funciones.py)
+# tabla: test_modelado
+# archivo: proyecto_morosidad.ipynb, celda 11
 
 
 # ---------------------------------------------------------
