@@ -10,9 +10,10 @@ import os
 
 import estilo_marca as marca
 
-IMAGE_DIR = "PowerBIimage"
-OUTPUT_DIR = "PowerBI"
-LOGO = os.path.join("assets", "simbolo.png")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_DIR = os.path.join(BASE_DIR, "PowerBIimage")
+OUTPUT_DIR = os.path.join(BASE_DIR, "PowerBI")
+LOGO = os.path.join(BASE_DIR, "assets", "simbolo.png")
 
 IMAGES = {
     "Distribución de Morosidad": "distribucion_objetivo.png",
@@ -85,10 +86,16 @@ MARGEN = Inches(0.7)
 COLUMNAS, CANAL = 12, Inches(0.25)
 COL = (ANCHO - 2 * MARGEN - CANAL * (COLUMNAS - 1)) / COLUMNAS
 
-prs = Presentation()
-prs.slide_width = ANCHO
-prs.slide_height = ALTO
-BLANK = prs.slide_layouts[6]
+
+
+def nueva_presentacion():
+    p = Presentation()
+    p.slide_width = ANCHO
+    p.slide_height = ALTO
+    return p
+
+
+prs = nueva_presentacion()
 seccion_actual = {"num": "", "nombre": ""}
 
 
@@ -175,7 +182,7 @@ def pie(slide):
 
 
 def diapositiva(fondo=marca.BLANCO):
-    slide = prs.slides.add_slide(BLANK)
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
     rect(slide, 0, 0, ANCHO, ALTO, fondo)
     return slide
 
@@ -290,8 +297,7 @@ def vinetas(content):
         if linea.startswith("•"):
             if actual:
                 items.append(" ".join(actual))
-                actual = []
-            items.append(linea.lstrip("• ").strip())
+            actual = [linea.lstrip("• ").strip()]
         elif linea:
             actual.append(linea)
     if actual:
@@ -420,43 +426,53 @@ def seccion(indice):
     add_section_slide(*SECCIONES[indice])
 
 
-add_title_slide("Informe Analítico - Morosidad Crediticia",
-                "Generado automáticamente desde Python")
+def generar(output_dir=OUTPUT_DIR):
+    global prs
+    prs = nueva_presentacion()
+    seccion_actual.update(num="", nombre="")
 
-seccion(0)
-add_objective_slide("Objetivo del Proyecto",
-"""
-Analizar factores socioeconómicos que explican la morosidad y construir modelos predictivos
-para estimar el riesgo de incumplimiento de pago.
-""")
-add_image_slide("Distribución de Morosidad", os.path.join(IMAGE_DIR, IMAGES["Distribución de Morosidad"]))
+    add_title_slide("Informe Analítico - Morosidad Crediticia",
+                    "Generado automáticamente desde Python")
 
-seccion(1)
-for titulo in ["Comparación AUC de Modelos", "Curvas ROC Comparativas", "Matriz de Confusión del Mejor Modelo"]:
-    add_image_slide(titulo, os.path.join(IMAGE_DIR, IMAGES[titulo]))
+    seccion(0)
+    add_objective_slide("Objetivo del Proyecto",
+    """
+    Analizar factores socioeconómicos que explican la morosidad y construir modelos predictivos
+    para estimar el riesgo de incumplimiento de pago.
+    """)
+    add_image_slide("Distribución de Morosidad", os.path.join(IMAGE_DIR, IMAGES["Distribución de Morosidad"]))
 
-seccion(2)
-add_image_slide("Importancia de Variables", os.path.join(IMAGE_DIR, IMAGES["Importancia de Variables"]))
+    seccion(1)
+    for titulo in ["Comparación AUC de Modelos", "Curvas ROC Comparativas", "Matriz de Confusión del Mejor Modelo"]:
+        add_image_slide(titulo, os.path.join(IMAGE_DIR, IMAGES[titulo]))
 
-add_text_slide("Conclusiones",
-"""
-• El modelo con mejor desempeño fue Random Forest.
-• La variable 'relación deuda/ingresos' es altamente predictiva.
-• Los clientes de mayor riesgo se concentran en ingresos bajos y alta antigüedad crediticia.
-• La clasificación de riesgo (bajo/medio/alto) permite segmentación inmediata del portafolio.
-""")
+    seccion(2)
+    add_image_slide("Importancia de Variables", os.path.join(IMAGE_DIR, IMAGES["Importancia de Variables"]))
 
-add_actions_slide("Recomendaciones",
-"""
-• Implementar Random Forest en el proceso de scoring.
-• Monitorear clientes con score > 66%.
-• Incorporar más variables de comportamiento para mejorar predicción.
-• Desarrollar alertas preventivas basadas en el score de riesgo.
-""")
+    add_text_slide("Conclusiones",
+    """
+    • El árbol de decisión y el bosque aleatorio empatan en AUC (0,838 y 0,836).
+    • La mora previa pesa más: sus tres variables suman el 52,4 % de la importancia.
+    • Deuda/ingresos e ingreso mensual pesan poco en el modelo (4,3 % y 4,1 %).
+    • La clasificación de riesgo (bajo/medio/alto) permite segmentación inmediata del portafolio.
+    """)
 
-add_back_cover()
+    add_actions_slide("Recomendaciones",
+    """
+    • Implementar Random Forest en el proceso de scoring.
+    • Monitorear clientes con score > 66%.
+    • Incorporar más variables de comportamiento para mejorar predicción.
+    • Desarrollar alertas preventivas basadas en el score de riesgo.
+    """)
 
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-salida = os.path.join(OUTPUT_DIR, "Informe_Morosidad.pptx")
-prs.save(salida)
-print(f"PowerPoint generado exitosamente en {salida}")
+    add_back_cover()
+
+    os.makedirs(output_dir, exist_ok=True)
+    salida = os.path.join(output_dir, "Informe_Morosidad.pptx")
+    prs.save(salida)
+    return salida
+
+
+if __name__ == "__main__":
+    salida = generar()
+    print(f"PowerPoint generado exitosamente en {salida}")
