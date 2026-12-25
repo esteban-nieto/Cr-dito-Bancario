@@ -8,3 +8,4 @@ models/*
 # Editor y scripts locales
 .vscode/
 push.bat
+.pytest_cache/
